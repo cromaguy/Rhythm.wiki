@@ -287,7 +287,7 @@ Access comprehensive statistics:
 ### Documentation
 - [Official Website](https://rhythmweb.vercel.app/)
 - [Wiki](https://github.com/cromaguy/Rhythm/wiki)
-- [FAQ](FAQ.md)
+- [FAQ](https://github.com/cromaguy/Rhythm/wiki/FAQ)
 
 ---
 
@@ -304,4 +304,4 @@ Access comprehensive statistics:
 
 ---
 
-**Ready to dive deeper?** Check out the [Features Overview](Features.md) for complete capabilities!
+**Ready to dive deeper?** Check out the [Features Overview](https://github.com/cromaguy/Rhythm/wiki/Features) for complete capabilities!
