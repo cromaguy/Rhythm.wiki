@@ -1,4 +1,4 @@
-# Installation Guide
+
 
 This guide covers all methods to download and install Rhythm Music Player on your Android device.
 
