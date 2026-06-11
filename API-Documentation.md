@@ -1,4 +1,4 @@
-
+# Rhythm API Documentation
 
 Internal API reference for developers working with Rhythm's codebase. This covers key interfaces, classes, and extension functions.
 
