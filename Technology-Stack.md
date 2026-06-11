@@ -4,37 +4,37 @@ This document details the technical architecture and libraries used in Rhythm Mu
 
 ### UI & Design
 
-| Technology | Version | Purpose |
-|:---|:---:|:---|
-| **Jetpack Compose** | Latest | Modern declarative UI toolkit for Android |
-| **Material 3** | Latest | Material Design components and theming system |
-| **Material Icons Extended** | Latest | Comprehensive icon library |
-| **AndroidX Palette** | Latest | Dynamic color extraction from images |
+| Technology | Purpose |
+|:---|:---|
+| **Jetpack Compose** | Modern declarative UI toolkit for Android |
+| **Material 3** | Material Design components and theming system |
+| **Material Symbols Variable Font** | Custom static font asset replacing deprecated material-icons-extended |
+| **AndroidX Palette** | Dynamic color extraction from images |
 
 ### Audio & Media
 
-| Technology | Version | Purpose |
-|:---|:---:|:---|
-| **Media3 ExoPlayer** | 1.9.2 | Professional-grade media playback engine |
-| **FFmpeg Decoder** | 1.9.0+1 | Extended codec support (EAC3-JOC, AC-3, WMA) |
-| **MediaStore API** | Latest | Android media content provider |
-| **AudioFocus** | Latest | Audio focus management for calls/notifications |
+| Technology | Purpose |
+|:---|:---|
+| **Media3 ExoPlayer** | Professional-grade media playback engine |
+| **FFmpeg Decoder** | Extended codec support (EAC3-JOC, AC-3, WMA) |
+| **MediaStore API** | Android media content provider |
+| **AudioFocus** | Audio focus management for calls/notifications |
 
 ### Widgets
 
-| Technology | Version | Purpose |
-|:---|:---:|:---|
-| **Glance** | 1.1.1 | Modern reactive widgets with Material 3 design |
-| **RemoteViews** | Latest | Legacy widget support |
-| **WorkManager** | Latest | Background widget updates |
+| Technology | Purpose |
+|:---|:---|
+| **Glance** | Modern reactive widgets with Material 3 design |
+| **RemoteViews** | Legacy widget support |
+| **WorkManager** | Background widget updates |
 
 ### Programming Language
 
-| Technology | Version | Purpose |
-|:---|:---:|:---|
-| **Kotlin** | Latest | 100% Kotlin codebase |
-| **Kotlin Coroutines** | Latest | Asynchronous programming |
-| **Kotlin Flow** | Latest | Reactive streams and state management |
+| Technology | Purpose |
+|:---|:---|
+| **Kotlin** | 100% Kotlin codebase |
+| **Kotlin Coroutines** | Asynchronous programming |
+| **Kotlin Flow** | Reactive streams and state management |
 
 ## 🎨 Architecture
 
@@ -85,49 +85,35 @@ This document details the technical architecture and libraries used in Rhythm Mu
 ### Project Structure
 
 ```
-app/
-├── ui/                          # UI Layer
-│   ├── screens/                 # Screen Composables
-│   │   ├── home/               # Home screen
-│   │   ├── player/             # Player screen
-│   │   ├── library/            # Library screen
-│   │   ├── search/             # Search screen
-│   │   └── settings/           # Settings screen
-│   ├── components/             # Reusable UI components
-│   ├── navigation/             # Navigation graph
-│   ├── theme/                  # Material 3 theming
-│   └── viewmodels/             # ViewModels
-│
-├── domain/                      # Domain Layer
-│   ├── models/                 # Data models
-│   │   ├── Song.kt
-│   │   ├── Album.kt
-│   │   ├── Artist.kt
-│   │   └── Playlist.kt
-│   ├── repository/             # Repository interfaces
-│   └── usecases/               # Business logic use cases
-│
-├── data/                        # Data Layer
-│   ├── local/                  # Local data sources
-│   │   ├── mediastore/        # MediaStore integration
-│   │   └── preferences/       # SharedPreferences/DataStore
-│   ├── remote/                 # Remote data sources
-│   │   ├── lrclib/            # LRCLib API
-│   │   └── deezer/            # Deezer API
-│   └── repository/             # Repository implementations
-│
-├── services/                    # Background Services
-│   ├── MusicService.kt         # Playback service
-│   └── MediaNotification.kt    # Notification handler
-│
-├── widgets/                     # Home Screen Widgets
-│   ├── glance/                 # Modern Glance widgets
-│   └── legacy/                 # RemoteViews widgets
-│
-└── utils/                       # Utility classes
-    ├── Extensions.kt
-    ├── Constants.kt
-    └── Helpers.kt
+app/src/main/java/chromahub/rhythm/app/
+├── activities/                  # Main Android activities (e.g. MainActivity.kt)
+├── core/                        # Core Shared Business/Domain Logic
+│   └── domain/
+│       ├── model/               # Core domain entities (Song, Album, Artist, Playlist)
+│       ├── repository/          # Core repository interfaces
+│       └── usecase/             # Core business use cases
+├── features/                    # Feature Modules
+│   ├── local/                   # Local media playback feature (Clean Architecture)
+│   │   ├── data/                # Local repositories, room database, MediaStore integration
+│   │   ├── di/                  # Local dependency injection configs
+│   │   ├── domain/              # Local use cases and business logic
+│   │   └── presentation/        # Local screens, viewmodels, themes, and views
+│   └── streaming/               # Streaming server client feature (Clean Architecture)
+│       ├── data/                # Remote repositories and networking clients
+│       ├── di/                  # Streaming dependency injection configs
+│       ├── domain/              # Streaming use cases
+│       └── presentation/        # Streaming screens and viewmodels
+├── infrastructure/              # Base Infrastructure layer
+│   ├── audio/                   # ExoPlayer setup, controller, and FFmpeg configuration
+│   ├── network/                 # Retrofit, OkHttp, and REST API definitions
+│   ├── service/                 # MusicService.kt & background media session handlers
+│   ├── widget/                  # Glance app widget definitions
+│   └── worker/                  # WorkManager background sync/scan workers
+├── shared/                      # Shared Cross-Cutting Presentation/Domain/Data components
+│   ├── data/
+│   ├── domain/
+│   └── presentation/            # Shared UI elements, color themes, styling, and custom icons
+└── util/ & utils/               # General utility files and extension functions
 ```
 
 ## 📦 Libraries & Dependencies
@@ -137,13 +123,14 @@ app/
 ```kotlin
 // Core
 androidx.core:core-ktx
+androidx.core:core-splashscreen
 androidx.lifecycle:lifecycle-runtime-ktx
 androidx.lifecycle:lifecycle-viewmodel-compose
+androidx.fragment:fragment-ktx
 
 // Compose
 androidx.compose.ui:ui
 androidx.compose.material3:material3
-androidx.compose.material:material-icons-extended
 androidx.compose.ui:ui-tooling
 
 // Navigation
@@ -157,6 +144,10 @@ androidx.media3:media3-ui
 // Widgets
 androidx.glance:glance-appwidget
 androidx.work:work-runtime-ktx
+
+// Room Database
+androidx.room:room-runtime
+androidx.room:room-ktx
 
 // Other
 androidx.palette:palette-ktx
@@ -245,7 +236,7 @@ class MusicRepositoryImpl(
 │                                     │
 │  ┌──────────────────────────────┐  │
 │  │      ExoPlayer               │  │
-│  │  • Media3 ExoPlayer 1.9.2    │  │
+│  │  • Media3 ExoPlayer 1.10.1   │  │
 │  │  • FFmpeg decoder extension  │  │
 │  │  • Gapless playback          │  │
 │  │  • Audio focus handling      │  │
@@ -322,19 +313,21 @@ class WidgetUpdateWorker : CoroutineWorker() {
 // build.gradle.kts
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
     id("kotlin-parcelize")
 }
 
 android {
     namespace = "chromahub.rhythm.app"
-    compileSdk = 36
+    compileSdk = 37
     
     defaultConfig {
         applicationId = "chromahub.rhythm.app"
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 37
+        versionCode = 504031056
+        versionName = "5.0.403.1056"
     }
     
     buildFeatures {
@@ -342,8 +335,14 @@ android {
         buildConfig = true
     }
     
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.8"
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+            freeCompilerArgs.addAll(
+                "-opt-in=androidx.compose.material3.ExperimentalMaterial3ExpressiveApi",
+                "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api"
+            )
+        }
     }
 }
 ```
@@ -353,15 +352,17 @@ android {
 ```toml
 # gradle/libs.versions.toml
 [versions]
-kotlin = "1.9.22"
-compose = "1.6.0"
-material3 = "1.2.0"
-exoplayer = "1.9.0"
+agp = "9.2.1"
+kotlin = "2.3.21"
+ksp = "2.3.6"
+composeBom = "2026.05.01"
+material3 = "1.5.0-alpha20"
+media3 = "1.10.1"
 
 [libraries]
-compose-ui = { module = "androidx.compose.ui:ui", version.ref = "compose" }
-material3 = { module = "androidx.compose.material3:material3", version.ref = "material3" }
-media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "exoplayer" }
+androidx-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-material3-android = { group = "androidx.compose.material3", name = "material3-android", version.ref = "material3" }
+androidx-media3-exoplayer = { group = "androidx.media3", name = "media3-exoplayer", version.ref = "media3" }
 ```
 
 ## 🧪 Testing (Planned)
