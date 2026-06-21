@@ -1,14 +1,14 @@
+
 Complete guide to all features and capabilities in Rhythm Music Player.
 
 ---
-
 ## 🎵 Audio Playback
 
 ### Professional Media3 ExoPlayer Engine
 - **Gapless Playback**: Seamless transitions between tracks
-- **High-Resolution Audio**: Support for FLAC, ALAC, WAV up to 192kHz/24-bit
-- **Format Support**: MP3, AAC, Opus, Vorbis, EAC3-JOC (Dolby Atmos) via FFmpeg, and more
-- **Bit Perfect Mode**: Bypass Android audio processing for purest output to DAC/amp
+- **High-Resolution Audio**: Support for FLAC, ALAC, WAV, AIFF, APE up to 192kHz/32-bit
+- **Format Support**: MP3, AAC, Opus, Vorbis, FLAC, ALAC, WAV, AIFF, APE, WavPack, TAK, TTA, MIDI, AC-3, AC-4, EAC3-JOC (Dolby Atmos) via FFmpeg, WMA, DSD, DTS, DTS-HD MA, DTS:X, and more
+- **High-Resolution Audio Mode**: Preserve native sample rates and bit depths, bypassing Android processing
 - **Smart Buffering**: Optimized for smooth playback
 
 ### Advanced Playback Controls
@@ -21,12 +21,11 @@ Complete guide to all features and capabilities in Rhythm Music Player.
 - Auto-resume after restart or reboot
 
 ---
-
 ## 🎨 Material You Design
 
 ### Dynamic Theming
-- **Material 3 Expressive**: Updated adaptive shapes, fluid motion, and refined components (v4.2+)
-- **Material You**: Automatic color extraction from wallpaper (Android 12+)
+- **Material 3 Expressive**: Updated adaptive shapes, fluid motion, and refined components
+- **Material You**: Automatic color extraction from wallpaper
 - **Light/Dark Modes**: System, light, or dark theme
 - **Custom Color Schemes**: Create personalized palettes
 - **Festive Themes**: Seasonal decorations (Christmas, Halloween, etc.)
@@ -35,16 +34,18 @@ Complete guide to all features and capabilities in Rhythm Music Player.
 ### Modern UI Components
 - Edge-to-edge design with gesture navigation
 - Smooth animations and transitions
-- Responsive layouts for phones, tablets, and foldables
+- **Responsive layouts for phones, tablets, and foldables** — tablet-optimized multi-pane layout
+- **Material Symbols**: Variable-weight icon font for crisp, scalable icons
 - Split-screen and multi-window support
 - Adaptive icons and dynamic shortcuts
 
 ---
-
 ## 🎤 Synchronized Lyrics
 
 ### LRCLib Integration
 - **Real-time Lyrics**: Word-by-word synchronized highlighting
+- **Full-Screen View**: Immersive lyrics experience — tap to expand
+- **Lyrics Widget**: Home screen widget showing current track lyrics
 - **Community Database**: Access to thousands of synced lyrics
 - **Karaoke Mode**: Follow along with precise timing
 - **Seek by Tapping**: Jump to specific lyrics timestamp
@@ -59,7 +60,6 @@ Complete guide to all features and capabilities in Rhythm Music Player.
 - Offline embedded lyrics fallback
 
 ---
-
 ## 🎛️ Audio Enhancement
 
 ### 10-Band Professional Equalizer
@@ -76,25 +76,47 @@ Complete guide to all features and capabilities in Rhythm Music Player.
 - **Profile Search**: Find presets by brand and model
 - **Device Management**: Save and organize your audio devices
 
+### Replay Gain
+- **Album Gain**: Maintains dynamic range within albums
+- **Track Gain**: Normalizes perceived loudness per song
+- **Configured in**: Settings → Audio → Replay Gain
+
+### Crossfade
+- **Smooth Transitions**: Blends the end of one track into the start of the next
+- **Adjustable Duration**: 1–12 seconds
+- **Configured in**: Settings → Audio → Crossfade
+
 ### Audio Effects
 - **Bass Boost**: Enhance low frequencies (0-1000)
-- **Virtualizer/Spatial Audio**: 3D sound effect (Android 13+)
+- **Virtualizer/Spatial Audio**: 3D sound effect
 - **Volume Normalization**: Consistent playback levels
 - **Audio Focus**: Automatic pause for calls and notifications
 
 ---
-
 ## 📚 Library Management
 
 ### Smart Organization
-- **Songs**: All tracks with sorting and filtering
+- **Songs**: All tracks with sorting and quality-based filtering
 - **Albums**: Album-based browsing with artwork
 - **Artists**: Artist-based organization with album grouping
 - **Playlists**: Custom and auto-generated playlists
 - **Genres**: Genre-based categorization
 - **Folders**: File system browser
 
-### Search & Discovery
+### Quality-Based Filter Chips
+The Songs tab includes dynamic quality filter chips that appear only when matching tracks exist:
+- **Lossless tiers**: Studio Master → Hi-Res Lossless → CD Quality → Lossless
+- **Surround formats**: Dolby Atmos, Dolby Digital Plus, Dolby Digital, DTS, Dolby / Surround
+- **Special**: DSD, Lossy, Mono
+- **Bitrate**: High Quality (≥320kbps), Standard (128–319kbps)
+- **Duration**: Short (<3m), Medium (3–5m), Long (>5m)
+
+### A–Z Scroll Bar
+- **Alphabetical Navigation**: Drag along letter strip to jump to songs, albums, or artists
+- **Auto-appears**: When library exceeds threshold
+- **Configured in**: Settings → Library → Scroll Bar
+
+### Search & Library Exploration
 - **Instant Search**: Real-time results across all categories
 - **Fuzzy Matching**: Find songs with approximate spelling
 - **Multi-Category Search**: Search songs, albums, artists simultaneously
@@ -109,7 +131,6 @@ Complete guide to all features and capabilities in Rhythm Music Player.
 - Automatic metadata detection
 
 ---
-
 ## 📋 Playlist Features
 
 ### Playlist Management
@@ -128,16 +149,35 @@ Complete guide to all features and capabilities in Rhythm Music Player.
 - **Cross-Platform**: Compatible with other players
 
 ---
+## 🛡️ Hearing Safety (Rhythm Guard)
 
+Rhythm includes a dedicated safety system to protect your hearing:
+- **Age-Aware Defaults**: Automatic volume capping based on user age.
+- **Manual Protection**: User-configurable volume limits to prevent hearing damage.
+- **Safety Alerts**: Notifications when volume levels exceed safe thresholds.
+---
+## 🌐 Streaming Mode
+
+Beyond local playback, Rhythm supports a complete streaming ecosystem:
+- **Dual-Mode Architecture**: Seamlessly switch between Local and Streaming modes.
+- **Server Integration**: Connect to external streaming servers (Subsonic, Navidrome, Jellyfin).
+- **Dedicated UI**: Specialized streaming library and player views.
+- **Nearby Server Discovery**: Automatically discover Subsonic-compatible servers on your local network — no manual address entry needed.
+- **Rhythm Go**: Download tracks from your streaming server for offline playback. Perfect for commuting, flights, or areas with limited connectivity. Downloaded tracks appear in a dedicated "Downloaded" section. Configure in Settings → Streaming → Rhythm Go.
+---
 ## 📊 Playback Statistics
 
-### Rhythm Stats
+
+### Rhythm Stats 2.0
+- **Overview**: Total play count, listening time, top genres
+- **Songs**: Most played tracks
+- **Albums**: Most played albums
+- **Artists**: Favorite artists ranking
+- **History**: Recent plays with timestamps
+- **Yearly Reset**: Stats reset at start of each year with summary notification
 - **Play Count**: Track listening frequency
 - **Total Playtime**: Accumulated listening hours
-- **Most Played**: Top songs, albums, artists
-- **Recently Played**: Listening history
 - **Skip Rate**: Track skip statistics
-- **Listening Trends**: Visualize habits over time
 
 ### Listening Insights
 - Daily, weekly, monthly breakdowns
@@ -157,6 +197,11 @@ Complete guide to all features and capabilities in Rhythm Music Player.
 - **Playback Controls**: Play/pause, skip controls
 - **Album Art**: Dynamic artwork display
 - **Customizable**: Corner radius and transparency settings
+
+### Lyrics Widget
+- **Home Screen**: Display current track lyrics at a glance
+- **Real-time Updates**: Synced with playback position
+- **Compact Layout**: Minimal footprint while showing full text
 
 ### Legacy Widgets
 - **7 RemoteViews Layouts**: Including 5x5 size
@@ -242,7 +287,7 @@ Complete guide to all features and capabilities in Rhythm Music Player.
 - **Seek Bar**: Timeline scrubbing
 - **Metadata**: Song, artist, album info
 - **Persistent**: Continues in background
-- **Android 13+ Style**: Modern notification design
+- **Android Style**: Modern notification design
 
 ### Update Notifications
 - New version alerts
@@ -265,8 +310,8 @@ Complete guide to all features and capabilities in Rhythm Music Player.
 ### Permissions
 - Granular permission controls
 - Transparent permission usage
-- Android 13+ media permissions
-- Scoped storage (Android 11+)
+- Android media permissions
+- Scoped storage
 - Minimal permission requirements
 
 ---
@@ -297,6 +342,7 @@ Complete guide to all features and capabilities in Rhythm Music Player.
 - Double-tap: Play/pause
 - Long-press: Context menu
 - Drag album art: Seek
+- Tap lyrics timestamp: Seek to that point in the song
 
 ### Library Gestures
 - Pull-to-refresh: Rescan library
@@ -347,15 +393,6 @@ Complete guide to all features and capabilities in Rhythm Music Player.
 - Keyboard navigation
 
 ---
-
-## 🔮 Upcoming Features
-
-### In Development / Planned
-- Desktop companion app
-- Cloud sync
-- Collaborative playlists
-- Advanced visualizations
-- Podcast support
 
 ---
 
