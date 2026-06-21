@@ -1,5 +1,4 @@
 
-
 Common questions about Rhythm Music Player.
 
 ## 📥 Installation & Updates
@@ -14,7 +13,7 @@ Download from:
 
 ### Is Rhythm available on Google Play Store?
 
-No, Rhythm is distributed through GitHub and alternative app stores. This keeps the app completely free and open source without Google Play requirements.
+Rhythm is currently distributed through GitHub, F-Droid, IzzyOnDroid, and Obtainium. A Google Play Store release is under review.
 
 ### How do I update Rhythm?
 
@@ -35,16 +34,19 @@ If you get "App not installed" error:
 
 ### What audio formats does Rhythm support?
 
-**Fully supported:**
-- Lossless: FLAC, ALAC, WAV, PCM
+**Built-in (platform decoders):**
+- Lossless: FLAC, ALAC, WAV, PCM, AIFF
 - Lossy: MP3, AAC, Opus, Vorbis
+- MIDI
 
-**Device-dependent:**
-- Dolby: AC-3, E-AC-3, Atmos (requires hardware support)
-- DTS (requires hardware support)
+**FFmpeg-decoded (bundled extension):**
+- Lossless: APE, WavPack, TAK, TTA, WMA Lossless
+- Lossy: WMA
+- Dolby: AC-3, EAC3-JOC (Atmos), AC-4
 
-**Not supported:**
-- APE, DSD/DSF, MQA, AIFF, WMA Lossless
+**Device-dependent (hardware required):**
+- DTS, DTS-HD MA, DTS:X
+- DSD/DSF/DFF (requires compatible DAC)
 
 📖 **Full details:** [Audio Formats Guide](https://github.com/cromaguy/Rhythm/wiki/Audio-Formats)
 
@@ -60,6 +62,14 @@ Common reasons:
 
 Yes! Gapless playback works for FLAC, MP3, AAC, and Opus formats.
 
+### What is Replay Gain?
+
+Replay Gain normalizes the perceived loudness of your music. Choose **Album Gain** to maintain dynamic range within albums, or **Track Gain** for consistent loudness across all songs. Configure in Settings → Audio → Replay Gain.
+
+### Does Rhythm support crossfade?
+
+Yes! Crossfade smoothly blends the end of one track into the start of the next with an adjustable duration of 1–12 seconds. Configure in Settings → Audio → Crossfade.
+
 ### Can I use the equalizer?
 
 Yes! Rhythm includes:
@@ -67,6 +77,12 @@ Yes! Rhythm includes:
 - 6032+ AutoEQ device-optimized presets
 - Import/export custom profiles
 - Bass boost and virtualizer effects
+
+### Does Rhythm support USB DACs / bit-perfect playback?
+
+Yes! Rhythm supports USB DACs natively:
+- **Android 14+ (Bit-Perfect Mode):** If you enable **App** routing under Settings → Audio, Rhythm requests exclusive bit-perfect USB routing via the native Android `setPreferredMixerAttributes` API on supported devices.
+- **Why is there no USB popup?** Rhythm plays audio through the Android system's native high-resolution audio pathways rather than bypassing the OS with a custom user-space driver. Since it goes through official APIs, the DAC is connected automatically and silently without displaying a USB permission dialog.
 
 ---
 
@@ -143,11 +159,13 @@ Yes! Core functionality works without internet:
 - Playlists
 - Equalizer
 - Widgets
+- **Rhythm Go** downloaded streaming tracks
 
 Internet only needed for:
 - Online lyrics (LRCLib)
 - Album artwork fetch (Deezer)
 - App updates
+- Streaming Mode server connection
 
 ---
 
@@ -169,13 +187,14 @@ Yes! Full playlist support:
 
 ### Does Rhythm support Android Auto?
 
-Planned for future release.
+Yes! Android Auto is supported in Rhythm.
 
 ### Is there a widget?
 
 Yes! Multiple widgets available:
 - **Glance widgets**: 6 responsive Material 3 layouts (2x1 to 4x4)
 - **Legacy widgets**: 7 RemoteViews layouts (2x1 to 5x5)
+- **Lyrics widget**: Display current song lyrics on home screen
 - **Real-time updates**
 - **Playback controls**
 - **Customizable appearance**
@@ -187,7 +206,16 @@ Yes! Comprehensive theming:
 - Material You dynamic colors (Android 12+)
 - Custom color schemes
 - Font selection
+- Material Symbols icons
 - Festive seasonal themes
+
+### Is there an A–Z scroll bar?
+
+Yes! When your library exceeds a threshold, an alphabetical scroll bar appears on the right side of Songs, Albums, and Artists tabs. Drag your finger along the letters to jump to items starting with that letter.
+
+### What is Rhythm Go?
+
+Rhythm Go lets you download tracks from your streaming server (Subsonic, Navidrome, Jellyfin) for offline playback. Downloaded tracks appear in a dedicated section and work without internet access. Configure in Settings → Streaming → Rhythm Go.
 
 ---
 
@@ -239,6 +267,7 @@ LRCLib is a community-driven synced lyrics database. Rhythm fetches synchronized
 Only for optional features:
 - **LRCLib** - Synced lyrics
 - **Deezer API** - Album artwork
+- **YouTube Music API** - Album artwork lookup
 - **GitHub** - Update checking
 
 You can block internet (via firewall) for completely offline use.
@@ -306,10 +335,11 @@ Yes, under GPL-3.0 terms:
 
 ### Does Rhythm work on tablets?
 
-Yes! Rhythm has responsive design for:
-- Phones
-- Tablets
-- Foldables
+Yes! Rhythm has optimized **multi-pane layouts** for tablets:
+- Library on the left, content on the right
+- Optimized player, settings, and library views
+- Portrait and landscape support
+- Also works on foldables
 
 ### Does it support split-screen?
 
@@ -322,6 +352,7 @@ Yes, Rhythm works in split-screen/multi-window mode.
 ### Where can I get support?
 
 - **[Telegram Community](https://t.me/RhythmSupport)** - Live help
+- **[Discord Server](https://discord.gg/XjPyUYPQYc)** - Community chat
 - **[GitHub Discussions](https://github.com/cromaguy/Rhythm/discussions)** - Q&A forum
 - **[GitHub Issues](https://github.com/cromaguy/Rhythm/issues)** - Bug reports
 - **[Wiki](https://github.com/cromaguy/Rhythm/wiki)** - Documentation
@@ -339,10 +370,6 @@ Yes, Rhythm works in split-screen/multi-window mode.
 ---
 
 ## 🔮 Future Plans
-
-### Is Android Auto support planned?
-
-Yes, it's on the roadmap!
 
 ### Will there be a desktop version?
 
