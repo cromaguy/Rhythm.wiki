@@ -1,5 +1,4 @@
 
-
 This guide covers all methods to download and install Rhythm Music Player on your Android device.
 
 ## 📋 System Requirements
@@ -34,7 +33,7 @@ This guide covers all methods to download and install Rhythm Music Player on you
 
 1. **Download APK**
    - Visit the [Releases page](https://github.com/cromaguy/Rhythm/releases/latest)
-   - Download the latest `Rhythm-vX.X.X-release.apk` file
+   - Download the latest release APK file
 
 2. **Enable Unknown Sources**
    - Go to **Settings → Security → Install unknown apps**
@@ -111,8 +110,8 @@ After installation:
    - Optional: Bluetooth for wireless audio
 
 2. **Complete Onboarding**
-   - Follow the 14-step setup wizard
-   - Configure your preferences
+   - Follow the setup wizard
+   - Configure your preferences (mode, permissions, theme)
    - Allow initial media scan
 
 3. **Start Listening!**
