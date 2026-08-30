@@ -7,7 +7,7 @@ Welcome to the official Rhythm Music Player documentation!
 - [Getting Started](https://github.com/cromaguy/Rhythm/wiki/Getting-Started) - First-time setup and basic usage
 - [Features Overview](https://github.com/cromaguy/Rhythm/wiki/Features) - Complete feature list and capabilities
 - [Audio Formats](https://github.com/cromaguy/Rhythm/wiki/Audio-Formats) - Supported formats and technical details
-- [Permissions Guide](https://github.com/cromaguy/Rhythm/wiki/Permissions) - Understanding app permissions
+- [Permissions Guide](https://github.com/cromaguy/Rhythm/wiki/Permissions-Guide) - Understanding app permissions
 - [Widgets](https://github.com/cromaguy/Rhythm/wiki/Widgets) - Home screen widget setup and customization
 - [Technology Stack](https://github.com/cromaguy/Rhythm/wiki/Technology-Stack) - Technical architecture and libraries
 - [Troubleshooting](https://github.com/cromaguy/Rhythm/wiki/Troubleshooting) - Common issues and solutions
